@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פָּרָשַׁת רְאֵה — שְׁלוֹשָׁה חֲלָקִים בַּפָּסוּק 🧩</title>
+<meta name="description" content="משחק גרירה לפרשת ראה: מסדרים את 'בנים אתם לה' אלקיכם' לפתיחה, ציווי ונימוק – ולוחצים אישור.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ec; --card:#ffffff; --ink:#2b2350; --muted:#6b6490;
+  --c1:#2f80ed; --c1s:#e6f0ff;
+  --c2:#e0457b; --c2s:#ffe8f0;
+  --c3:#20a36b; --c3s:#e3f7ee;
+  --tile:#fff3c4; --tileb:#f0c23b; --bad:#e5484d; --good:#20a36b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;
+  background-image:radial-gradient(circle at 10% 10%,#ffe4b8 0 80px,transparent 81px),radial-gradient(circle at 90% 20%,#d9ecff 0 110px,transparent 111px);
+  min-height:100vh;-webkit-user-select:none;user-select:none}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header{text-align:center;margin:6px 0 14px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(28px,6vw,46px);margin:0;color:#5a2ca0}
+.sub{font-size:clamp(16px,3.5vw,20px);color:var(--muted);margin-top:4px}
+.hero{display:block;width:100%;max-width:420px;margin:12px auto 0;border-radius:18px;border:5px solid #fff;box-shadow:0 8px 18px #0002;aspect-ratio:3/2;object-fit:cover}
+.task{background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 #00000014;font-size:clamp(16px,3.4vw,20px);line-height:1.6;text-align:center}
+.hintbtn{margin-top:8px;background:none;border:2px dashed #b9a8e6;color:#5a2ca0;border-radius:12px;padding:6px 14px;font:600 16px Rubik;cursor:pointer}
+.pasuk{display:none;margin-top:10px;font-family:"Frank Ruhl Libre",serif;font-size:clamp(20px,4.2vw,26px);line-height:1.8;color:#3b2a6b}
+.pasuk.show{display:block}
+.zones{display:grid;gap:14px;margin:18px 0}
+.zone{border-radius:20px;padding:12px 14px 14px;border:3px solid;background:var(--card)}
+.z1{border-color:var(--c1);background:var(--c1s)} .z2{border-color:var(--c2);background:var(--c2s)} .z3{border-color:var(--c3);background:var(--c3s)}
+.zhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.num{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 20px Rubik;flex:none}
+.z1 .num{background:var(--c1)} .z2 .num{background:var(--c2)} .z3 .num{background:var(--c3)}
+.zname{font:800 clamp(20px,4.4vw,26px) Rubik}
+.zdesc{color:var(--muted);font-size:clamp(15px,3.2vw,18px)}
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slot{flex:1 1 220px;min-height:66px;border:3px dashed #00000030;border-radius:14px;background:#ffffffa8;display:flex;align-items:center;justify-content:center;padding:4px;transition:.15s}
+.slot.over{background:#fff;border-color:#5a2ca0;transform:scale(1.02)}
+.slot.target{border-color:#5a2ca0;animation:pulse 1s infinite}
+@keyframes pulse{50%{background:#fff}}
+.slot .ph{color:#0000004a;font:600 16px Rubik}
+.bankwrap{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 #00000014}
+.banktitle{font:700 18px Rubik;color:var(--muted);margin-bottom:8px;text-align:center}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px}
+.tile{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(19px,4vw,24px);line-height:1.5;background:var(--tile);border:3px solid var(--tileb);border-radius:14px;padding:8px 14px;cursor:grab;box-shadow:0 4px 0 #c9971a;touch-action:none;text-align:center;max-width:100%}
+.slot .tile{width:100%;box-shadow:0 2px 0 #c9971a}
+.tile.sel{outline:4px solid #5a2ca0;outline-offset:2px}
+.tile.drag{position:fixed;z-index:50;pointer-events:none;cursor:grabbing;transform:rotate(-2deg) scale(1.05);box-shadow:0 12px 20px #0003}
+.tile.bad{background:#ffe1e2;border-color:var(--bad);box-shadow:0 3px 0 #a52a2e;animation:shake .4s}
+.tile.good{background:#d9f7e8;border-color:var(--good);box-shadow:0 3px 0 #137049}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ghost{opacity:.35}
+.actions{display:flex;gap:12px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.btn{font:800 22px Rubik;border:none;border-radius:16px;padding:12px 34px;cursor:pointer;color:#fff;box-shadow:0 5px 0 #0003}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.ok{background:#5a2ca0} .ok:disabled{background:#b8b0cc;cursor:not-allowed;box-shadow:none}
+.again{background:#f08a24}
+.msg{text-align:center;font:700 20px Rubik;min-height:30px;color:var(--bad)}
+.overlay{position:fixed;inset:0;background:#2b235099;display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.overlay.show{display:flex}
+.win{background:#fff;border-radius:26px;padding:26px 22px;text-align:center;max-width:520px;width:100%;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.win .big{font:900 clamp(40px,10vw,64px) "Frank Ruhl Libre",serif;color:var(--good);line-height:1.15}
+.win p{font-size:20px;line-height:1.6;margin:10px 0 18px}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
+.sig{margin:26px 0 10px;background:linear-gradient(135deg,#5a2ca0,#2f80ed);color:#fff;border-radius:18px;padding:14px 16px;text-align:center;font-size:17px;line-height:1.7}
+.sig a{color:#fff3c4;font-weight:700}
+</style>
+<meta property="og:title" content="פָּרָשַׁת רְאֵה — שְׁלוֹשָׁה חֲלָקִים בַּפָּסוּק 🧩">
+<meta property="og:description" content="משחק גרירה לפרשת ראה: מסדרים את &#x27;בנים אתם לה&#x27; אלקיכם&#x27; לפתיחה, ציווי ונימוק – ולוחצים אישור.">
+<meta property="og:image" content="https://www.kol-toda.co.il/games/og/sr-games-reeh-shlosha-chalakim-banim-atem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/games/reeh-shlosha-chalakim-banim-atem.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.kol-toda.co.il/games/reeh-shlosha-chalakim-banim-atem.html">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧩 שְׁלוֹשָׁה חֲלָקִים</h1>
+    <div class="sub">📖 פָּרָשַׁת רְאֵה · דְּבָרִים פֶּרֶק י״ד, פְּסוּקִים א׳–ב׳</div>
+    <img class="hero" src="img/reeh-shlosha--2184.webp" alt="אבא ובן לומדים בספר תורה">
+  </header>
+
+  <div class="task">
+    גִּרְרוּ כָּל חֵלֶק שֶׁל הַפָּסוּק לַמָּקוֹם הַנָּכוֹן – וּלְפִי הַסֵּדֶר.<br>
+    אֶפְשָׁר גַּם לִלְחֹץ עַל חֵלֶק וְאַחַר כָּךְ עַל הַמָּקוֹם.
+    <div><button class="hintbtn" id="hintBtn">👀 לְהַרְאוֹת אֶת הַפָּסוּק</button></div>
+    <div class="pasuk" id="pasuk">(א׳) בָּנִים אַתֶּם לַה׳ אֱלֹהֵיכֶם לֹא תִתְגֹּדְדוּ וְלֹא תָשִׂימוּ קָרְחָה בֵּין עֵינֵיכֶם לָמֵת (ב׳) כִּי עַם קָדוֹשׁ אַתָּה לַה׳ אֱלֹהֶיךָ וּבְךָ בָּחַר ה׳ לִהְיוֹת לוֹ לְעַם סְגֻלָּה מִכֹּל הָעַמִּים אֲשֶׁר עַל פְּנֵי הָאֲדָמָה</div>
+  </div>
+
+  <div class="zones" id="zones"></div>
+
+  <div class="bankwrap">
+    <div class="banktitle">⬇️ חֶלְקֵי הַפָּסוּק</div>
+    <div class="bank" id="bank"></div>
+  </div>
+
+  <div class="msg" id="msg"></div>
+  <div class="actions">
+    <button class="btn ok" id="okBtn" disabled>✔ אִשּׁוּר</button>
+    <button class="btn again" id="resetBtn">↺ מֵהַהַתְחָלָה</button>
+  </div>
+
+  <div class="sig">
+    📚 עוד חומרי לימוד על פרשת ראה – חינם, במאגר הקול החמישי:
+    <a href="https://www.kol-toda.co.il/t/parasha.html" target="_blank">https://www.kol-toda.co.il/t/parasha.html</a><br>
+    המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank">https://www.kol-toda.co.il/</a>
+  </div>
+</div>
+
+<div class="overlay" id="winBox">
+  <div class="win">
+    <div class="big">צָדַקְתָּ!<br>הִצְלַחְתָּ! 🎉</div>
+    <p>יָדַעְתָּ לְחַלֵּק אֶת הַפָּסוּק:<br>
+      <b style="color:var(--c1)">פְּתִיחָה</b> – מִי אֲנַחְנוּ,
+      <b style="color:var(--c2)">צִוּוּי</b> – מָה לֹא עוֹשִׂים,
+      <b style="color:var(--c3)">נִמּוּק</b> – הַסִּבָּה, שֶׁפּוֹתַחַת בְּ״כִּי״.</p>
+    <button class="btn again" id="playAgain">🔁 לְשַׂחֵק שׁוּב</button>
+  </div>
+</div>
+<canvas id="conf"></canvas>
+
+<script>
+const ZONES=[
+  {cls:'z1',name:'פְּתִיחָה',desc:'מִי אֲנַחְנוּ'},
+  {cls:'z2',name:'צִוּוּי',desc:'מָה עוֹשִׂים אוֹ לֹא עוֹשִׂים'},
+  {cls:'z3',name:'נִמּוּק',desc:'הַסִּבָּה – פּוֹתַחַת בַּמִּלָּה ״כִּי״'}
+];
+// כל חלק: הטקסט, האזור (0-2) והמקום בתוך האזור
+const PARTS=[
+  {t:'בָּנִים אַתֶּם לַה׳ אֱלֹהֵיכֶם',z:0,i:0},
+  {t:'לֹא תִתְגֹּדְדוּ',z:1,i:0},
+  {t:'וְלֹא תָשִׂימוּ קָרְחָה בֵּין עֵינֵיכֶם לָמֵת',z:1,i:1},
+  {t:'כִּי עַם קָדוֹשׁ אַתָּה לַה׳ אֱלֹהֶיךָ',z:2,i:0},
+  {t:'וּבְךָ בָּחַר ה׳ לִהְיוֹת לוֹ לְעַם סְגֻלָּה',z:2,i:1},
+  {t:'מִכֹּל הָעַמִּים אֲשֶׁר עַל פְּנֵי הָאֲדָמָה',z:2,i:2}
+];
+const $=id=>document.getElementById(id);
+const bank=$('bank'), zonesEl=$('zones'), okBtn=$('okBtn'), msg=$('msg');
+let selected=null;
+
+function build(){
+  zonesEl.innerHTML='';bank.innerHTML='';msg.textContent='';selected=null;
+  ZONES.forEach((z,zi)=>{
+    const n=PARTS.filter(p=>p.z===zi).length;
+    const d=document.createElement('div');d.className='zone '+z.cls;
+    d.innerHTML=`<div class="zhead"><div class="num">${zi+1}</div><div class="zname">${z.name}</div><div class="zdesc">– ${z.desc}</div></div><div class="slots"></div>`;
+    const s=d.querySelector('.slots');
+    for(let k=0;k<n;k++){const sl=document.createElement('div');sl.className='slot';sl.dataset.z=zi;sl.dataset.i=k;sl.innerHTML='<span class="ph">שִׂימוּ כָּאן</span>';s.appendChild(sl)}
+    zonesEl.appendChild(d);
+  });
+  let order=PARTS.map((p,k)=>k);
+  do{order.sort(()=>Math.random()-.5)}while(order.every((v,k)=>v===k));
+  order.forEach(k=>bank.appendChild(makeTile(k)));
+  update();
+}
+function makeTile(k){
+  const t=document.createElement('div');t.className='tile';t.textContent=PARTS[k].t;t.dataset.k=k;
+  t.addEventListener('pointerdown',startDrag);return t;
+}
+function placeholder(sl){if(!sl.querySelector('.tile')&&!sl.querySelector('.ph'))sl.innerHTML='<span class="ph">שִׂימוּ כָּאן</span>'}
+function putIn(tile,target){
+  tile.classList.remove('bad','good','sel');
+  const from=tile.parentElement;
+  if(target.classList.contains('slot')){
+    const old=target.querySelector('.tile');
+    if(old&&old!==tile){ if(from.classList.contains('slot')){from.appendChild(old)} else bank.appendChild(old); old.classList.remove('bad','good')}
+    target.querySelector('.ph')?.remove();
+    target.appendChild(tile);
+  } else bank.appendChild(tile);
+  document.querySelectorAll('.slot').forEach(placeholder);
+  msg.textContent='';update();
+}
+function update(){
+  const all=[...document.querySelectorAll('.slot')].every(s=>s.querySelector('.tile'));
+  okBtn.disabled=!all;
+  document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('target',!!selected&&!s.querySelector('.tile')));
+}
+// גרירה (עכבר, מגע ולוח חכם)
+let drag=null;
+function startDrag(e){
+  const tile=e.currentTarget;e.preventDefault();
+  const r=tile.getBoundingClientRect();
+  drag={tile,sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,moved:false,clone:null,over:null};
+  window.addEventListener('pointermove',moveDrag);window.addEventListener('pointerup',endDrag,{once:true});
+}
+function moveDrag(e){
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;
+  if(!drag.moved){drag.moved=true;const c=drag.tile.cloneNode(true);c.classList.add('drag');c.style.width=drag.w+'px';document.body.appendChild(c);drag.clone=c;drag.tile.classList.add('ghost')}
+  drag.clone.style.left=(e.clientX-drag.dx)+'px';drag.clone.style.top=(e.clientY-drag.dy)+'px';
+  const el=document.elementFromPoint(e.clientX,e.clientY);
+  const tgt=el&&(el.closest('.slot')||el.closest('.bankwrap'));
+  if(drag.over&&drag.over!==tgt)drag.over.classList.remove('over');
+  if(tgt&&tgt.classList.contains('slot'))tgt.classList.add('over');
+  drag.over=tgt;
+}
+function endDrag(e){
+  window.removeEventListener('pointermove',moveDrag);
+  const d=drag;drag=null;if(!d)return;
+  if(!d.moved){clickTile(d.tile);return}
+  d.clone.remove();d.tile.classList.remove('ghost');d.over&&d.over.classList.remove('over');
+  if(d.over){putIn(d.tile,d.over.classList.contains('slot')?d.over:bank);beep(520,.08)}
+  if(selected){selected.classList.remove('sel');selected=null;update()}
+}
+// לחיצה: בוחרים חלק ואז מקום
+function clickTile(tile){
+  if(selected===tile){tile.classList.remove('sel');selected=null;update();return}
+  if(selected&&tile.parentElement.classList.contains('slot')){const s=tile.parentElement;const a=selected;a.classList.remove('sel');selected=null;putIn(a,s);beep(520,.08);return}
+  selected&&selected.classList.remove('sel');selected=tile;tile.classList.add('sel');update();
+}
+zonesEl.addEventListener('click',e=>{const s=e.target.closest('.slot');if(s&&selected&&!s.querySelector('.tile')){const a=selected;selected=null;putIn(a,s);beep(520,.08)}});
+document.querySelector('.bankwrap').addEventListener('click',e=>{if(selected&&!e.target.closest('.tile')&&selected.parentElement.classList.contains('slot')){const a=selected;selected=null;putIn(a,bank)}});
+
+okBtn.onclick=()=>{
+  let wrong=[];
+  document.querySelectorAll('.slot').forEach(s=>{
+    const t=s.querySelector('.tile');const p=PARTS[t.dataset.k];
+    const ok=p.z==s.dataset.z&&p.i==s.dataset.i;
+    t.classList.remove('bad','good');void t.offsetWidth;t.classList.add(ok?'good':'bad');
+    if(!ok)wrong.push(t);
+  });
+  if(!wrong.length){win();return}
+  beep(200,.25);
+  msg.textContent='כִּמְעַט! הַחֲלָקִים הָאֲדֻמִּים לֹא בַּמָּקוֹם – נַסּוּ שׁוּב 💪';
+  setTimeout(()=>{wrong.forEach(t=>{t.classList.remove('bad');bank.appendChild(t)});document.querySelectorAll('.slot').forEach(placeholder);update()},1400);
+};
+$('resetBtn').onclick=build;
+$('playAgain').onclick=()=>{$('winBox').classList.remove('show');build()};
+$('hintBtn').onclick=()=>{const p=$('pasuk');p.classList.toggle('show');$('hintBtn').textContent=p.classList.contains('show')?'🙈 לְהַסְתִּיר אֶת הַפָּסוּק':'👀 לְהַרְאוֹת אֶת הַפָּסוּק'};
+
+// צלילים, דיבור וקונפטי
+let ac;function beep(f,dur,when=0){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.2,ac.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+when+dur);o.connect(g).connect(ac.destination);o.start(ac.currentTime+when);o.stop(ac.currentTime+when+dur)}catch(e){}}
+function win(){
+  [523,659,784,1047].forEach((f,k)=>beep(f,.3,k*.13));
+  try{const u=new SpeechSynthesisUtterance('צדקת! הצלחת!');u.lang='he-IL';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  setTimeout(()=>$('winBox').classList.add('show'),600);confetti();
+}
+function confetti(){
+  const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#2f80ed','#e0457b','#20a36b','#f0c23b','#5a2ca0','#f08a24'];
+  const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:5+Math.random()*6,vx:-2+Math.random()*4,vy:2+Math.random()*4,a:Math.random()*6,col:cols[Math.random()*6|0]}));
+  let n=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.col;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(++n<240)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+build();
+</script>
+</body>
+</html>
