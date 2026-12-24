@@ -3,7 +3,7 @@
 <head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
 <meta charset="UTF-8">
 <title>רבי פנחס בן יאיר והעכברים שלמדו לשתף</title>
-<meta name="description" content="סיפור עממי על רבי פנחס בן יאיר והעכברים – משחק לכיתה">
+<meta name="description" content="סיפור על רבי פנחס בן יאיר והעכברים – משחק לכיתה">
 <style>
   :root{
     --gold:#c9a227;
@@ -219,7 +219,7 @@
   }
 </style>
 <meta property="og:title" content="רבי פנחס בן יאיר והעכברים שלמדו לשתף">
-<meta property="og:description" content="סיפור עממי על רבי פנחס בן יאיר והעכברים – משחק לכיתה">
+<meta property="og:description" content="סיפור על רבי פנחס בן יאיר והעכברים – משחק לכיתה">
 <meta property="og:image" content="https://www.kol-toda.co.il/games/og/sr-games-018e8285.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -236,7 +236,7 @@
   <div class="top-title">רבי פנחס בן יאיר והעכברים</div>
   <button class="mem-btn" onclick="toggleMem(true)">🎯 טבלת זיכרון מהירה</button>
 </div>
-<div class="warn-banner">⚠️ סיפור עממי — לא אותר ציטוט תלמודי מדויק לעלילה זו. ראו הערת מקור בטבלת הזיכרון.</div>
+<div class="warn-banner">📖 המקור: ירושלמי דמאי א, ג; דברים רבה ג, ג. הסיפור מעובד לילדים.</div>
 
 <div class="stage">
   <div class="visual" id="visual">
@@ -271,7 +271,7 @@
       <tr><td>6-7</td><td>קריאת העכברים</td><td>שתיקה / כרטיס שיא</td></tr>
       <tr><td>8-9</td><td>ההוראה והנס הנמשך</td><td>שיתוף</td></tr>
     </table>
-    <p style="margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:6px;"><b>⚠️ הערת מקור:</b> לא אותר מקור תלמודי/מדרשי מדויק לעלילה הזו. זהו כנראה עיבוד עממי סביב שני מוטיבים אמיתיים בחז"ל: רבי פנחס בן יאיר כצדיק שהטבע נשמע לו (חולין ז ע"א), והפרשת מעשרות כהגנה על היבול (שבת לב ע"ב). מומלץ להציג כ"סיפור עממי" ולא כציטוט מדויק.</p>
+    <p style="margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:6px;"><b>📖 הערת מקור:</b> ירושלמי דמאי א, ג; דברים רבה ג, ג. העכברים אכלו את התבואה, רבי פנחס גזר עליהם והם התאספו וצפצפו, והוא הסביר: הם אומרים שהתבואה לא עושרה. הסיפור כאן מעובד לילדים.</p>
     <p style="margin-bottom:14px;"><b>🔗 חיבור לסיפורים קודמים:</b> כמו ב"חמור הצדיק של רבי חנינא" — כאן צד נוסף של אותו נושא: שיתוף מתוך הפרשת מעשרות.</p>
     <button class="close-mem" onclick="toggleMem(false)">סגור</button>
   </div>
@@ -393,7 +393,7 @@ function render(){
   const peda = document.getElementById('pedaNote');
   if(current === 9){
     peda.style.display = 'block';
-    peda.textContent = '💬 הערה פדגוגית: זהו סיפור עממי — הציגו אותו ככזה, לא כציטוט מדויק מהגמרא.';
+    peda.textContent = '💬 הערה פדגוגית: המקור: ירושלמי דמאי א, ג. הסיפור מעובד לילדים.';
   } else {
     peda.style.display = 'none';
   }

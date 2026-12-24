@@ -3,7 +3,7 @@
 <head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
 <meta charset="UTF-8">
 <title>אבא תחנא חסיד ונס השמש שבדרך</title>
-<meta name="description" content="אבא תחנא חסיד ונס השמש שבדרך – סיפור על אבא תחנא החסיד ועצירת השמש בדרך – משחק לכיתה. מתוך מאגר חומרי הלימוד התורני של הקול החמישי.">
+<meta name="description" content="אבא תחנא חסיד ונס השמש שבדרך – סיפור על אבא תחנא החסיד וזריחת השמש בדרך – משחק לכיתה. המקור: קהלת רבה ט, ז. הסיפור מעובד לילדים..">
 <style>
   :root{
     --gold:#c9a227;
@@ -219,7 +219,7 @@
   }
 </style>
 <meta property="og:title" content="אבא תחנא חסיד ונס השמש שבדרך">
-<meta property="og:description" content="סיפור על אבא תחנא החסיד ועצירת השמש בדרך – משחק לכיתה">
+<meta property="og:description" content="סיפור על אבא תחנא החסיד וזריחת השמש בדרך – משחק לכיתה">
 <meta property="og:image" content="https://www.kol-toda.co.il/games/og/sr-games-408ec127.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -236,7 +236,7 @@
   <div class="top-title">אבא תחנא חסיד ונס השמש</div>
   <button class="mem-btn" onclick="toggleMem(true)">🎯 טבלת זיכרון מהירה</button>
 </div>
-<div class="warn-banner">⚠️ מוטיב אגדי מוכר — לא אותר ציטוט מקור מדויק (מסכת/דף) לנוסח המלא.</div>
+<div class="warn-banner">📖 המקור: קהלת רבה ט, ז. הסיפור מעובד לילדים.</div>
 
 <div class="stage">
   <div class="visual" id="visual">
@@ -270,9 +270,9 @@
       <tr><td>6</td><td>ההתלבטות</td><td>שלושה קשיים</td></tr>
       <tr><td>7-8</td><td>ההחלטה</td><td>שתיקה / כרטיס שיא</td></tr>
       <tr><td>9-10</td><td>הריצה חזרה, איחור</td><td>דאגה כנה</td></tr>
-      <tr><td>11-12</td><td>עצירת השמש</td><td>נס — "השבת שמרה עליו"</td></tr>
+      <tr><td>11-12</td><td>זריחת השמש</td><td>נס — "השבת שמרה עליו"</td></tr>
     </table>
-    <p style="margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:6px;"><b>⚠️ הערת מקור:</b> לא אותר ציטוט מדויק (מסכת/דף) לנוסח המלא. המוטיב מוכר במסורת האגדית אך יש להציג כעיבוד מסורתי-עממי, לא כציטוט מדויק.</p>
+    <p style="margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:6px;"><b>📖 הערת מקור:</b> קהלת רבה ט, ז. הסיפור מעובד לילדים; במדרש החבילה היא הפרנסה שלו, והקדוש ברוך הוא הזריח לו את החמה.</p>
     <p style="margin-bottom:14px;"><b>🔗 חיבור לסיפורים קודמים:</b> כמו אבא יודן שלא כעס — כאן גם אבא תחנא בוחר בדרך הקשה יותר מתוך אמונה.</p>
     <button class="close-mem" onclick="toggleMem(false)">סגור</button>
   </div>
@@ -361,8 +361,8 @@ const slides = [
     emoji:"☀️✋⏸️",
     onscreen:"",
     say:`הקדוש ברוך הוא הביט משמיים בצערו של החסיד הטוב שוויתר על החבילה והסתכן בחילול שבת רק כדי להציל חיים. עשה הקדוש ברוך הוא נס עצום שלא נראה כמותו:
-השמש עצרה במקומה ברקיע השמיים! היא לא שקעה ולא ירדה, עד שאבא תחנא הגיע לביתו, התרחץ, לבש בגדים נקיים ולבנים ונכנס בשלווה אל בית הכנסת.`,
-    cue:"רגע השיא הפלאי — קול נרגש והולך וגובר. האטה על 'השמש עצרה במקומה'."
+השמש חזרה וזרחה ברקיע השמיים! היא לא שקעה, עד שאבא תחנא הגיע לביתו, התרחץ, לבש בגדים נקיים ולבנים ונכנס בשלווה אל בית הכנסת.`,
+    cue:"רגע השיא הפלאי — קול נרגש והולך וגובר. האטה על 'השמש חזרה וזרחה'."
   },
   {
     bg:"radial-gradient(circle at 50% 35%, #ffe9a8, #f5d5b8)",
@@ -415,7 +415,7 @@ function render(){
   const peda = document.getElementById('pedaNote');
   if(current === 12){
     peda.style.display = 'block';
-    peda.textContent = '💬 הערה פדגוגית: הציגו כמסופר במסורת חז"ל, ולא בציטוט מקור מדויק.';
+    peda.textContent = '💬 הערה פדגוגית: המקור: קהלת רבה ט, ז. הסיפור מעובד לילדים.';
   } else {
     peda.style.display = 'none';
   }
