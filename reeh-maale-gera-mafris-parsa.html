@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעלה גרה ומפריס פרסה – משחק לפרשת ראה</title>
+<meta name="description" content="משחק מיון לפרשת ראה: גוררים 24 בעלי חיים לקבוצה הנכונה – מעלה גרה, מפריס פרסה, שניהם או אף אחד. שלוש דרגות קושי, רמזים, ניקוד וכוכבים. בחינם.">
+<meta property="og:image" content="https://www.kol-toda.co.il/games/img/reeh-gera-share.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b2015;--sky:#8fd3f0;--grass:#5fa83c;--deep:#2f6b25;--sun:#ffd23f;--red:#c8321f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:600 17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip;
+ background:radial-gradient(circle at 12% 90px,#ffe26a 0 46px,#ffe26a55 47px 66px,transparent 67px),radial-gradient(120% 200px at 80% 420px,#a5d468 99%,transparent),radial-gradient(90% 180px at 10% 450px,#7fc04d 99%,transparent),linear-gradient(var(--sky) 0 430px,var(--grass) 430px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #1746a2;outline-offset:2px}
+h1,h2,.big{font-family:"Secular One",Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.verse{font:500 18px/1.75 "Frank Ruhl Libre",serif;margin:0}
+/* start */
+#start{text-align:center;padding-top:32px}
+#start h1{font-size:clamp(34px,7vw,52px)}
+.parade{font-size:clamp(38px,9vw,76px);line-height:1.2;margin:14px 0}
+.scrollp{background:#fff6dc;border-radius:18px;padding:16px 20px;max-width:760px;margin:0 auto 20px}
+.scrollp small{font-size:15px;color:#6b5230}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:860px;margin:auto}
+.levels button{background:#fff;border-radius:20px;padding:18px 14px;box-shadow:0 6px 0 #0003}
+.levels button:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.levels .big{display:block;font-size:30px}
+.levels span{display:block;font-size:16px}
+.levels button:nth-child(2){background:var(--sun)}
+.levels button:nth-child(3){background:var(--red);color:#fff}
+.ktsign{display:block;max-width:760px;margin:26px auto 10px;background:#fff6dc;border:3px solid var(--sun);border-radius:18px;padding:12px 18px;font-size:16px}
+.ktsign a{color:#1746a2;font-weight:700}
+/* game */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar>*{background:#fff;border-radius:14px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.bar .score{background:var(--ink);color:#fff;font-size:20px}
+.bar button:disabled{opacity:.5;cursor:default}
+.gap{margin-inline-start:auto}
+.bins{position:sticky;top:6px;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bin{border-radius:18px;padding:10px;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 #0003;text-align:center}
+.bin b{font:400 19px/1.15 "Secular One",Arial,sans-serif}
+.bin i{font-style:normal;font-size:25px;line-height:1.15;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.bin i svg{width:28px;height:28px}
+.bin:nth-child(1){background:#ffd23f}.bin:nth-child(2){background:#ffb3a1}.bin:nth-child(3){background:#fff}.bin:nth-child(4){background:#c9b79c}
+.bin.over{outline:5px solid #1746a2}
+.bin.hint{animation:pulse .6s 4 alternate}
+.bin.ok{animation:pop .35s}
+@keyframes pulse{to{outline:6px solid #1746a2;transform:scale(1.04)}}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
+#msg{min-height:62px;margin:12px 0;border-radius:14px;padding:8px 16px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+#msg.good{background:#1f5c1a;color:#fff}#msg.bad{background:var(--red);color:#fff}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding-bottom:30px}
+.card{background:#fffdf5;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.card .pic{font-size:50px;line-height:1.2;height:60px}
+.card svg{width:60px;height:60px}
+.card.sel{background:var(--sun);outline:4px solid #1746a2}
+.card.drag{position:relative;z-index:20;pointer-events:none;cursor:grabbing}
+.card.shake{animation:shake .15s 3}
+/* end */
+#end .panel{background:#fff6dc;border-radius:22px;padding:24px;max-width:760px;margin:24px auto;text-align:center}
+#stars{font-size:64px;line-height:1.1;color:#d99400;letter-spacing:6px}
+#final{font-size:40px;margin:6px 0}
+#review{text-align:start;padding:0;list-style:none;margin:16px 0}
+#review li{padding:8px 0;border-top:1px solid #d9c491;font-weight:400}
+.go{background:var(--deep);color:#fff;border-radius:14px;padding:10px 22px;min-height:48px;margin:4px}
+.go.alt{background:#fff;color:var(--ink)}
+@media(max-width:640px){
+ .wrap{padding:10px}
+ .levels{grid-template-columns:1fr}
+ .bins{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .bin{min-height:84px;padding:6px}.bin b{font-size:16px}.bin i{font-size:17px}.bin i svg{width:20px;height:20px}
+ .tray{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .card .pic{font-size:36px;height:44px}.card svg{width:44px;height:44px}.card{font-size:15px}
+ #msg{font-size:15px;line-height:1.35;margin:8px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<link rel="canonical" href="https://www.kol-toda.co.il/games/reeh-maale-gera-mafris-parsa.html">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body>
+<main class="wrap" id="start">
+ <h1>מעלה גרה ומפריס פרסה</h1>
+ <div class="parade" aria-hidden="true">🐪🐄🐖🐇🐑</div>
+ <div class="scrollp">
+  <p class="verse">אַךְ אֶת זֶה לֹא תֹאכְלוּ מִמַּעֲלֵי הַגֵּרָה וּמִמַּפְרִיסֵי הַפַּרְסָה הַשְּׁסוּעָה אֶת הַגָּמָל וְאֶת הָאַרְנֶבֶת וְאֶת הַשָּׁפָן כִּי מַעֲלֵה גֵרָה הֵמָּה וּפַרְסָה לֹא הִפְרִיסוּ טְמֵאִים הֵם לָכֶם: וְאֶת הַחֲזִיר כִּי מַפְרִיס פַּרְסָה הוּא וְלֹא גֵרָה טָמֵא הוּא לָכֶם</p>
+  <small>דברים י״ד, ז׳–ח׳</small>
+ </div>
+ <p>גוררים כל בעל חיים לקבוצה שלו. אפשר גם ללחוץ על בעל החיים ואז על הקבוצה.</p>
+ <div class="levels">
+  <button data-lv="easy" id="lv-easy"><span class="big">קל</span><span>9 בעלי חיים</span><span>רמזים בלי הגבלה, טעות לא מורידה נקודות</span><span class="best"></span></button>
+  <button data-lv="mid" id="lv-mid"><span class="big">בינוני</span><span>14 בעלי חיים</span><span>3 רמזים, טעות מורידה 2 נקודות</span><span class="best"></span></button>
+  <button data-lv="hard" id="lv-hard"><span class="big">כבד</span><span>22 בעלי חיים ב־2 דקות</span><span>בלי רמזים, טעות מורידה 5 נקודות</span><span class="best"></span></button>
+ </div>
+ <div class="ktsign">📚 עוד חומרי לימוד על פרשת השבוע – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/t/parasha.html">לכל הפרשות</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">www.kol-toda.co.il</a></div>
+</main>
+
+<main class="wrap" id="game" hidden>
+ <div class="bar">
+  <div class="score">נקודות: <span id="score">0</span></div>
+  <div>נשארו: <span id="left"></span></div>
+  <div id="clock"></div>
+  <button id="hint" class="gap"></button>
+  <button id="sound"></button>
+  <button id="quit">יציאה</button>
+ </div>
+ <div class="bins" id="bins"></div>
+ <div id="msg" role="status"></div>
+ <div class="tray" id="tray"></div>
+</main>
+
+<main class="wrap" id="end" hidden>
+ <div class="panel">
+  <h2 id="title" style="font-size:36px"></h2>
+  <div id="stars"></div>
+  <div id="final" class="big"></div>
+  <p id="stat"></p>
+  <ul id="review"></ul>
+  <button class="go" id="again">לשחק שוב</button>
+  <button class="go alt" id="menu">לבחור דרגה אחרת</button>
+ </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// קבוצות: gera = מעלה גרה בלבד, parsa = מפריס פרסה בלבד, both = שניהם, none = אף אחד
+const BINS=[['gera','מעלה גרה','ואינו מפריס פרסה'],['parsa','מפריס פרסה','ואינו מעלה גרה'],['both','מעלה גרה ומפריס פרסה','שני הסימנים'],['none','אינו מעלה גרה ואינו מפריס פרסה','']];
+const SHAFAN='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="37" cy="39" rx="23" ry="16" fill="#8a6440"/><path d="M22 50h9v6h-11zM44 50h9v6h-11z" fill="#5f4229"/><circle cx="18" cy="29" r="13" fill="#9c7450"/><circle cx="25" cy="17" r="5" fill="#6d4c30"/><circle cx="25" cy="17" r="2.5" fill="#d9a98a"/><circle cx="14" cy="26" r="2.4" fill="#1d130b"/><ellipse cx="6.5" cy="31" rx="2.6" ry="2" fill="#1d130b"/><path d="M8 35q4 3 8 1" stroke="#1d130b" stroke-width="1.5" fill="none"/></svg>';
+const A={
+ gamal:['🐪','גמל','gera','הגמל מעלה גרה, אבל פרסתו אינה שסועה לגמרי. התורה מזכירה אותו בשמו.'],
+ arnevet:['🐇','ארנבת','gera','התורה אומרת שהארנבת מעלה גרה, ופרסה לא הפריסה.'],
+ shafan:[SHAFAN,'שפן','gera','התורה אומרת שהשפן מעלה גרה, ופרסה לא הפריס.'],
+ hazir:['🐖','חזיר','parsa','החזיר מפריס פרסה, אבל אינו מעלה גרה.'],
+ para:['🐄','פרה','both','הפרה מעלה גרה ופרסתה שסועה.'],
+ keves:['🐑','כבש','both','הכבש מעלה גרה ופרסתו שסועה.'],
+ ez:['🐐','עז','both','העז מעלה גרה ופרסתה שסועה.'],
+ shor:['🐂','שור','both','השור מעלה גרה ופרסתו שסועה.'],
+ tzvi:['🦌','צבי','both','הצבי הוא חיה טהורה: מעלה גרה ומפריס פרסה.'],
+ teo:['🐃','תאו','both','התאו מעלה גרה ופרסתו שסועה.'],
+ girafa:['🦒','ג׳ירפה','both','לג׳ירפה יש שני הסימנים: היא מעלה גרה ופרסתה שסועה.'],
+ sus:['🐎','סוס','none','לסוס פרסה אחת שלמה שאינה שסועה, והוא אינו מעלה גרה.'],
+ zebra:['🦓','זברה','none','לזברה פרסה אחת שלמה, כמו לסוס, והיא אינה מעלה גרה.'],
+ kelev:['🐕','כלב','none','לכלב יש כפות וטפרים ולא פרסות, והוא אינו מעלה גרה.'],
+ hatul:['🐈','חתול','none','לחתול יש כפות וטפרים ולא פרסות, והוא אינו מעלה גרה.'],
+ arye:['🦁','אריה','none','האריה טורף. יש לו כפות וטפרים, והוא אינו מעלה גרה.'],
+ namer:['🐆','נמר','none','הנמר טורף. יש לו כפות וטפרים, והוא אינו מעלה גרה.'],
+ dov:['🐻','דוב','none','לדוב יש כפות וטפרים, והוא אינו מעלה גרה.'],
+ pil:['🐘','פיל','none','הפיל אוכל צמחים, אבל אינו מעלה גרה ואין לו פרסה שסועה.'],
+ kof:['🐒','קוף','none','לקוף יש אצבעות ולא פרסות, והוא אינו מעלה גרה.'],
+ zeev:['🐺','זאב','none','הזאב טורף. יש לו כפות וטפרים, והוא אינו מעלה גרה.'],
+ shual:['🦊','שועל','none','לשועל יש כפות וטפרים, והוא אינו מעלה גרה.'],
+ snai:['🐿️','סנאי','none','לסנאי יש אצבעות וטפרים, והוא אינו מעלה גרה.'],
+ kipod:['🦔','קיפוד','none','לקיפוד יש אצבעות וטפרים, והוא אינו מעלה גרה.']
+};
+const LV={easy:{name:'קל',hints:99,pen:0},mid:{name:'בינוני',hints:3,pen:2},hard:{name:'כבד',hints:0,pen:5,time:120}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const of=(c,n)=>shuf(Object.keys(A).filter(k=>A[k][2]===c)).slice(0,n);
+const deal=lv=>shuf(lv==='easy'?['gamal','arnevet','hazir','para','keves','ez',...shuf(['sus','kelev','hatul','arye']).slice(0,3)]
+ :['gamal','arnevet','shafan','hazir',...of('both',lv==='mid'?4:7),...of('none',lv==='mid'?6:11)]);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let best=load('gera-best',{}),mute=load('gera-mute',false),s=null,sel=null,tick=null,ac=null;
+
+const beep=(...f)=>{if(mute)return;try{ac??=new AudioContext();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=h;o.type='triangle';g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch{}};
+const show=id=>{for(const x of ['start','game','end'])$(x).hidden=x!==id;scrollTo(0,0)};
+const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c};
+const card=k=>$('tray').querySelector(`[data-k=${k}]`);
+const binEl=c=>$('bins').querySelector(`[data-c=${c}]`);
+const flash=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+
+$('bins').innerHTML=BINS.map(([c,n,d])=>`<button class="bin" data-c="${c}" id="bin-${c}"><b>${n}</b>${d?`<span>${d}</span>`:''}<i></i></button>`).join('');
+
+function menu(){clearInterval(tick);s=null;
+ document.querySelectorAll('.levels [data-lv]').forEach(b=>b.querySelector('.best').textContent=best[b.dataset.lv]?`השיא שלך: ${best[b.dataset.lv]}`:'');
+ show('start')}
+function begin(lv){s={lv,left:deal(lv),done:[],miss:{},score:0,run:0,hints:LV[lv].hints,time:LV[lv].time||0};s.total=s.left.length;play()}
+function play(){sel=null;show('game');
+ $('tray').innerHTML=s.left.map(k=>`<button class="card" data-k="${k}"><span class="pic">${A[k][0]}</span><span>${A[k][1]}</span></button>`).join('');
+ say('בוחרים בעל חיים וגוררים אותו לקבוצה הנכונה');stats();clearInterval(tick);
+ if(LV[s.lv].time)tick=setInterval(()=>{s.time--;stats();if(s.time<=0)finish()},1000)}
+function stats(){
+ $('score').textContent=s.score;$('left').textContent=s.left.length;
+ $('clock').hidden=!LV[s.lv].time;$('clock').textContent=`זמן: ${s.time/60|0}:${String(s.time%60).padStart(2,'0')}`;
+ $('clock').style.cssText=s.time<=20?'background:#c8321f;color:#fff':'';
+ $('hint').hidden=!LV[s.lv].hints;$('hint').disabled=!s.hints;$('hint').textContent=s.lv==='easy'?'רמז':`רמז (${s.hints})`;
+ $('sound').textContent=mute?'צליל כבוי':'צליל פועל';
+ for(const [c] of BINS)binEl(c).querySelector('i').innerHTML=s.done.filter(k=>A[k][2]===c).map(k=>`<span>${A[k][0]}</span>`).join('')}
+function pick(k){sel=sel===k?null:k;document.querySelectorAll('.card').forEach(e=>e.classList.toggle('sel',e.dataset.k===sel));
+ if(sel)say(`${A[k][1]}: לאיזו קבוצה?`)}
+function drop(k,c){
+ if(!s||!s.left.includes(k))return;
+ if(sel)pick(sel);
+ const a=A[k];
+ if(a[2]===c){
+  s.left=s.left.filter(x=>x!==k);s.done.push(k);s.run++;
+  let p=s.miss[k]?5:10,extra='';
+  if(s.run%3===0){p+=5;extra=' כולל בונוס על שלוש הצלחות ברצף!'}
+  s.score+=p;say(`נכון! ${p} נקודות.${extra} ${a[3]}`,'good');beep(523,659,784);
+  card(k).remove();flash(binEl(c),'ok');stats();
+  if(!s.left.length){clearInterval(tick);const me=s;setTimeout(()=>s===me&&finish(),1300)}
+ }else{
+  s.run=0;s.miss[k]=(s.miss[k]||0)+1;s.score=Math.max(0,s.score-LV[s.lv].pen);
+  say(s.lv==='hard'?`${a[1]}: זאת לא הקבוצה הנכונה. נסו שוב!`:`כמעט! ${a[3]} נסו שוב.`,'bad');
+  beep(220,175);flash(card(k),'shake');stats()}
+}
+function finish(){clearInterval(tick);
+ const won=!s.left.length,wrong=Object.values(s.miss).reduce((a,b)=>a+b,0),first=s.done.filter(k=>!s.miss[k]).length;
+ const bonus=won?s.time:0;s.score+=bonus;
+ const r=first/s.total,st=!won?(r>=.5?1:0):r>=.9?3:r>=.6?2:1;
+ const rec=s.score>(best[s.lv]||0);if(rec){best[s.lv]=s.score;save('gera-best',best)}
+ $('title').textContent=!won?'נגמר הזמן!':st===3?'מצוין!':st===2?'יפה מאוד!':'כל הכבוד שסיימתם!';
+ $('stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('stars').setAttribute('aria-label',`${st} מתוך 3 כוכבים`);
+ $('final').textContent=`${s.score} נקודות`;
+ $('stat').textContent=`דרגה: ${LV[s.lv].name}. בניסיון ראשון: ${first} מתוך ${s.total}. טעויות: ${wrong}.${bonus?` בונוס זמן: ${bonus}.`:''}${rec?' שיא חדש!':''}`;
+ const rev=[...new Set([...Object.keys(s.miss),...s.left])];
+ $('review').innerHTML=rev.length?'<li><b>כדאי לחזור על אלה:</b></li>'+rev.map(k=>`<li><b>${A[k][1]}:</b> ${A[k][3]}</li>`).join(''):'';
+ $('again').dataset.lv=s.lv;s=null;show('end');won?beep(523,659,784,1047):beep(392,330)}
+
+document.querySelectorAll('.levels [data-lv]').forEach(b=>b.onclick=()=>begin(b.dataset.lv));
+$('again').onclick=e=>begin(e.currentTarget.dataset.lv);
+$('menu').onclick=$('quit').onclick=menu;
+$('sound').onclick=()=>{mute=!mute;save('gera-mute',mute);stats()};
+$('hint').onclick=()=>{if(!s.left.length)return;if(!sel)return say('קודם לוחצים על בעל חיים, ואז על רמז');
+ if(s.lv!=='easy')s.hints--;const k=sel;say(A[k][3]);flash(binEl(A[k][2]),'hint');stats()};
+$('bins').onclick=e=>{const b=e.target.closest('.bin');if(!b||!s||!s.left.length)return;sel?drop(sel,b.dataset.c):say('קודם בוחרים בעל חיים מלמטה')};
+
+// גרירה בעכבר ובמגע
+let d=null,skip=false;
+const under=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.bin');
+const mark=b=>document.querySelectorAll('.bin').forEach(x=>x.classList.toggle('over',x===b));
+const stop=()=>{if(!d)return;d.el.classList.remove('drag');d.el.style.transform='';mark(null);d=null};
+$('tray').addEventListener('pointerdown',e=>{const el=e.target.closest('.card');if(!el||d||e.button)return;skip=false;
+ d={el,id:e.pointerId,x:e.pageX,y:e.pageY,on:false}});
+addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const x=e.pageX-d.x,y=e.pageY-d.y;
+ if(!d.on&&Math.hypot(x,y)<8)return;d.on=true;d.el.classList.add('drag');d.el.style.transform=`translate(${x}px,${y}px) scale(1.1)`;mark(under(e))});
+addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;const {on,el}=d,b=on&&under(e);stop();
+ if(on){skip=true;setTimeout(()=>skip=false,50);if(b)drop(el.dataset.k,b.dataset.c)}});
+addEventListener('pointercancel',stop);
+$('tray').onclick=e=>{const el=e.target.closest('.card');if(el&&!skip)pick(el.dataset.k)};
+
+const boot=x=>{if(x?.s?.left?.length){s=x.s;play()}else menu()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
