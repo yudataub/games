@@ -215,8 +215,9 @@ function finish(){clearInterval(tick);
  const rec=s.score>(best[s.lv]||0);if(rec){best[s.lv]=s.score;save('gera-best',best)}
  $('title').textContent=!won?'נגמר הזמן!':st===3?'מצוין!':st===2?'יפה מאוד!':'כל הכבוד שסיימתם!';
  $('stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('stars').setAttribute('aria-label',`${st} מתוך 3 כוכבים`);
- $('final').textContent=`${s.score} נקודות`;
- $('stat').textContent=`דרגה: ${LV[s.lv].name}. בניסיון ראשון: ${first} מתוך ${s.total}. טעויות: ${wrong}.${bonus?` בונוס זמן: ${bonus}.`:''}${rec?' שיא חדש!':''}`;
+ const grade=Math.round(s.done.reduce((a,k)=>a+(!s.miss[k]?1:s.miss[k]===1?.5:0),0)/s.total*100);
+ $('final').textContent=`ציון: ${grade}`;
+ $('stat').textContent=`דרגה: ${LV[s.lv].name}. נקודות: ${s.score}. בניסיון ראשון: ${first} מתוך ${s.total}. טעויות: ${wrong}.${bonus?` בונוס זמן: ${bonus}.`:''}${rec?' שיא חדש!':''}`;
  const rev=[...new Set([...Object.keys(s.miss),...s.left])];
  $('review').innerHTML=rev.length?'<li><b>כדאי לחזור על אלה:</b></li>'+rev.map(k=>`<li><b>${A[k][1]}:</b> ${A[k][3]}</li>`).join(''):'';
  $('again').dataset.lv=s.lv;s=null;show('end');won?beep(523,659,784,1047):beep(392,330)}
